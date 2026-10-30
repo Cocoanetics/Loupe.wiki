@@ -186,7 +186,7 @@ capability existed, it was simply undiscoverable. Most of this change is
 surfacing it.
 
 **A SwiftScript bridge is designed but not built** — see
-[xcui-scripts.md](xcui-scripts). The finding worth recording: it
+[xcui-scripts.md](XCUI-Scripts). The finding worth recording: it
 needs **nothing from SwiftScript's module API**, which is already public and
 sufficient (`BuiltinModule`, `registerOnImport`, the `bridges` table,
 `Value.opaque`). It is blocked instead on a Foundation gap — SwiftScript has no

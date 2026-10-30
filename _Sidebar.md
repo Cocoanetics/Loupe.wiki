@@ -1,7 +1,8 @@
 ### Pages
 
+- [Home](Home)
 
 **Docs**
-- [agents](agents)
-- [status](status)
-- [xcui-scripts](xcui-scripts)
+- [Agents](Agents)
+- [Status](Status)
+- [XCUI Scripts](XCUI-Scripts)
