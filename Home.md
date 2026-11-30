@@ -59,6 +59,7 @@ image is the thing you attach to an issue or a merge request.
 
 **Docs**
 - [Agents](Agents) — Loupe's whole reason to exist is that an agent fixing a UI bug can show its work.
+- [Simulator Audits](Simulator-Audits) — This is a finite, compiled XCTest workflow.
 - [Status](Status) — Verified end-to-end on macOS 26.6 / Xcode 26.4 / Swift 6.3 (2026-08-08).
 - [XCUI Scripts](XCUI-Scripts) — A UI flow written once, in the XCUITest API, that runs two ways: compiled into a UI-test target, or interpreted by SwiftScript against whatever is already on screen.
 
