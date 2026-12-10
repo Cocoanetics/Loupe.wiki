@@ -205,9 +205,21 @@ UI automation is. Tracked upstream in SwiftScript#7.
   `@Test` / `@Suite` are refused as unknown attributes
   ([SwiftScript#14](https://github.com/Cocoanetics/SwiftScript/issues/14)). The
   XCTest spellings work today, with Swift Testing's record-and-continue model.
-- **Context menus** — `rightClick()` raises rather than working, because no
-  `UIAction` can express a secondary click. Five uses in the surveyed corpus, so
-  it is the most-missed of the unavailable gestures.
+- **Context menus** — macOS only. `rightClick()` opens the menu with
+  `AXShowMenu` and refuses, naming `cursorRightClick()`, on an element that does
+  not offer it; `cursorRightClick()` is a real, visible secondary click.
+  `app.menuItems` resolves into the open menu (describe root `cm`) before the
+  menu bar. Simulator and web refuse both; on iOS a context menu opens with a
+  long press, which `press(forDuration:)` (step `longpress:<element>@seconds`)
+  sends through the UI-test runner.
+- **Double taps and long presses** — `doubleTap()` and `press(forDuration:)`
+  (steps `doubletap:` and `longpress:`) work on the simulator through the
+  runner's existing `doubleTap` and `longPress` commands; no runner change was
+  needed. macOS refuses `doubleTap()` and names `cursorDoubleClick()` (step
+  `cursordoubleclick:x,y`), a real, visible double click with `cursorclick`'s
+  safeguards; `press(forDuration:)` stays refused there. Multi-touch gestures
+  and `press(forDuration:thenDragTo:)` are still refused everywhere. The
+  simulator route is covered against a stub runner, not yet a live device run.
 - **Simulator interaction now works** via the XCUITest bridge (`Bridge`), which
   is the only route that sees a complete tree. What remains: the runner is built
   on first use (~40 s once, then cached in `~/.loupe/bridge`), and it depends on
